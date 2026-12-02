@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import EmotionRegistry from "./emotion-registry";
 import Providers from "./providers";
 import AppShell from "@/components/layout/AppShell";
 import "./globals.css";
@@ -27,9 +28,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        <Providers>
-          <AppShell>{children}</AppShell>
-        </Providers>
+        <EmotionRegistry>
+          <Providers>
+            <AppShell>{children}</AppShell>
+          </Providers>
+        </EmotionRegistry>
       </body>
     </html>
   );
