@@ -2,7 +2,19 @@
 
 import { useState, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { ChakraProvider, defaultSystem } from "@chakra-ui/react";
+import {
+  ChakraProvider,
+  createSystem,
+  defaultConfig,
+  defineConfig,
+} from "@chakra-ui/react";
+
+// Chakra preflight is disabled so Tailwind's reset (preflight) stays in charge
+// and Chakra's reset layer cannot override Tailwind spacing utilities.
+const chakraSystem = createSystem(
+  defaultConfig,
+  defineConfig({ preflight: false }),
+);
 
 interface ProvidersProps {
   children: ReactNode;
@@ -23,7 +35,7 @@ export default function Providers({ children }: ProvidersProps) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ChakraProvider value={defaultSystem}>{children}</ChakraProvider>
+      <ChakraProvider value={chakraSystem}>{children}</ChakraProvider>
     </QueryClientProvider>
   );
 }
