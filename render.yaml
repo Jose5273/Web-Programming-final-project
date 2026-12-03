@@ -1,0 +1,21 @@
+# Render Blueprint: only the backend runs on Render.
+# The frontend is a static export deployed to GitHub Pages (see .github/workflows).
+services:
+  - type: web
+    name: academic-portal-api
+    runtime: node
+    plan: free
+    branch: main
+    rootDir: backend
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    # Wait for the GitHub Actions CI checks on the commit before deploying.
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      # Browser origin of the GitHub Pages site (no path, no trailing slash).
+      # Change it if the repository lives under another user or organization.
+      - key: CORS_ORIGIN
+        value: https://web-programming-uce.github.io
